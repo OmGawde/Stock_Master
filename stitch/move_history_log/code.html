@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StockMaster - Move History Log</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "odoo-primary": "#714B67", 
+                        "odoo-primary-dark": "#5a3a52",
+                        "odoo-header": "#714B67",
+                        "odoo-light": "#F9F5F8",
+                        "odoo-accent": "#017E84",
+                        "primary": "#714B67", 
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen w-full overflow-hidden bg-background-light dark:bg-background-dark">
+<div class="hidden md:flex w-64 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<div class="flex h-16 items-center gap-3 px-6 border-b border-slate-100 dark:border-slate-800">
+<div class="flex h-10 w-10 items-center justify-center rounded-lg bg-odoo-primary/10 text-odoo-primary">
+<span class="material-symbols-outlined text-2xl">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-base font-bold leading-tight text-slate-900 dark:text-white">StockMaster</h1>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400">v2.4.0</p>
+</div>
+</div>
+<div class="flex flex-1 flex-col justify-between overflow-y-auto p-4">
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">package_2</span>
+<span class="text-sm font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-odoo-light border border-odoo-primary/20 px-3 py-2.5 text-odoo-primary dark:bg-odoo-primary/20 transition-colors" href="#">
+<span class="material-symbols-outlined fill-1">swap_horiz</span>
+<span class="text-sm font-semibold">Moves</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Partners</span>
+</a>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<div class="mt-4 flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-800">
+<div class="h-10 w-10 overflow-hidden rounded-full bg-slate-200">
+<img alt="Profile" class="h-full w-full object-cover" data-alt="User profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnqTQqhDZ0AAGpGwr4aIvPZAvSwrsKgvK1WdSxEDnDPGqcCCOjnY9sFoqSeK3JkXCY57vaiJr86d5SMzEg947Ufh92Ub28bi-ynG9OuKdWv3AiaIfW67YuNDRK6blxZ9I_G1R35E9-VqnUqz2J7As_CmD70H77x7Y1-HnWy8JQto4VCsAWX62lI3asP4vxpQ9-oz_ipA9I0ZhTyom5wdChhuR_-U_Vxt1jL9xsyUaJjn_OWOh-AImV9qq3LnUUeEKohKNBRiIyuowN"/>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Alex Morgan</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Warehouse Mgr.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-4 md:p-8">
+<div class="mx-auto max-w-7xl flex flex-col gap-8">
+<div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+<div>
+<nav class="mb-2 flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+<a class="hover:text-odoo-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-odoo-primary transition-colors" href="#">Inventory</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="font-medium text-slate-900 dark:text-white">Moves</span>
+</nav>
+<h1 class="text-3xl font-bold tracking-tight text-odoo-primary dark:text-white">Move History Log</h1>
+<p class="mt-1 text-slate-500 dark:text-slate-400">Track all stock transfers, receipts, and deliveries across locations.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 rounded-sm border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                        Export
+                    </button>
+<button class="flex items-center gap-2 rounded-sm bg-odoo-accent px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-[#00666b] focus:outline-none focus:ring-2 focus:ring-odoo-accent focus:ring-offset-2 transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        New Transfer
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<div class="flex flex-col gap-1 rounded border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 border-l-4 border-l-odoo-primary">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Moves</p>
+<span class="material-symbols-outlined text-odoo-primary/50">swap_horiz</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-2xl font-bold text-slate-900 dark:text-white">1,248</p>
+<span class="flex items-center text-xs font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span> 12%
+                        </span>
+</div>
+</div>
+<div class="flex flex-col gap-1 rounded border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Pending</p>
+<span class="material-symbols-outlined text-slate-400">pending_actions</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-2xl font-bold text-slate-900 dark:text-white">42</p>
+<span class="flex items-center text-xs font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span> 2%
+                        </span>
+</div>
+</div>
+<div class="flex flex-col gap-1 rounded border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Completed</p>
+<span class="material-symbols-outlined text-slate-400">check_circle</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-2xl font-bold text-slate-900 dark:text-white">1,190</p>
+<span class="flex items-center text-xs font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span> 8%
+                        </span>
+</div>
+</div>
+<div class="flex flex-col gap-1 rounded border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<div class="flex items-center justify-between">
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Cancelled</p>
+<span class="material-symbols-outlined text-slate-400">cancel</span>
+</div>
+<div class="flex items-baseline gap-2">
+<p class="text-2xl font-bold text-slate-900 dark:text-white">16</p>
+<span class="flex items-center text-xs font-medium text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded dark:bg-rose-900/30 dark:text-rose-400">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_down</span> 1%
+                        </span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-t-lg bg-odoo-light p-4 shadow-sm border-x border-t border-slate-200 dark:border-slate-800 dark:bg-slate-900">
+<div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+<div class="relative flex-1 max-w-md">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-odoo-primary material-symbols-outlined">search</span>
+<input class="w-full rounded-sm border-0 border-b border-odoo-primary/30 bg-white py-2 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-500 focus:border-odoo-primary focus:ring-0 shadow-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-400" placeholder="Search by reference or product..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-odoo-primary dark:text-slate-400">Status</span>
+<select class="rounded-sm border-slate-300 bg-white py-1.5 pl-3 pr-8 text-sm text-slate-700 focus:border-odoo-primary focus:ring-odoo-primary dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+<option>All Statuses</option>
+<option>Done</option>
+<option>Pending</option>
+<option>Cancelled</option>
+</select>
+</div>
+<div class="h-6 w-px bg-slate-300 dark:bg-slate-700 hidden sm:block"></div>
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-odoo-primary dark:text-slate-400">Date</span>
+<button class="flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Last 30 Days</span>
+</button>
+</div>
+<button class="ml-auto flex items-center gap-2 rounded-sm text-odoo-primary hover:text-odoo-primary-dark dark:text-blue-400 dark:hover:text-blue-300 lg:ml-0 font-medium uppercase text-xs tracking-wider">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>Filters</span>
+</button>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200/60 dark:border-slate-800">
+<span class="inline-flex items-center gap-1 rounded bg-white border border-slate-200 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">
+                        Status: Active
+                        <button class="ml-1 text-slate-400 hover:text-slate-600"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<button class="text-xs font-medium text-odoo-primary hover:underline dark:text-blue-400">Clear all</button>
+</div>
+</div>
+<div class="overflow-hidden rounded-b-lg border border-t-0 border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 -mt-4">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-odoo-header text-white dark:bg-slate-800 dark:text-slate-400">
+<tr>
+<th class="w-10 px-4 py-3 font-semibold tracking-wide text-xs uppercase opacity-90">
+<input class="h-4 w-4 rounded border-white/30 bg-white/10 text-odoo-accent focus:ring-0 focus:ring-offset-0 dark:border-slate-600 dark:bg-slate-700" type="checkbox"/>
+</th>
+<th class="px-4 py-3 font-semibold tracking-wide text-xs uppercase opacity-90">Reference</th>
+<th class="px-4 py-3 font-semibold tracking-wide text-xs uppercase opacity-90">Date</th>
+<th class="px-4 py-3 font-semibold tracking-wide text-xs uppercase opacity-90">Source</th>
+<th class="px-4 py-3 font-semibold tracking-wide text-xs uppercase opacity-90">Destination</th>
+<th class="px-4 py-3 font-semibold tracking-wide text-xs uppercase opacity-90">Product</th>
+<th class="px-4 py-3 font-semibold tracking-wide text-xs uppercase opacity-90 text-right">Qty</th>
+<th class="px-4 py-3 font-semibold tracking-wide text-xs uppercase opacity-90">Status</th>
+<th class="px-4 py-3 font-semibold tracking-wide text-xs uppercase opacity-90 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="group hover:bg-odoo-light/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-3.5">
+<input class="h-4 w-4 rounded border-slate-300 text-odoo-accent focus:ring-odoo-accent dark:border-slate-600 dark:bg-slate-700" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-bold text-odoo-header">
+<a class="hover:underline" href="#">#WH/MO/00142</a>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">Oct 24, 2023</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">output</span>
+                                        Zone A - Shelf 4
+                                    </div>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">input</span>
+                                        Packing Area
+                                    </div>
+</td>
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 flex-shrink-0 overflow-hidden rounded bg-slate-100 dark:bg-slate-800 border border-slate-200">
+<img alt="Mouse Product" class="h-full w-full object-cover" data-alt="Logitech computer mouse product image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzRFua6srLs2h0XMk0N4ouf2sIQSR87ts2VqpflnEmb1hvSyBNmdEIuGuReaPhL1KNBvn7R0n6B4260FpQ_mwOqp-JRDjH9FR4zF3T0TIXiMt0kjaxI_ybDaWAKY3SHF-vRNJHkk6YZnv5a1yqtYq9zGzou7pxz5SB5QAoCVEIfWuEOwGOyDsU8HyPyUxAkeSWaHQW4kSX5S6chdZPug-htbHVS0CaDDnSQknSwlV2Bt737HQNwxDtd6mii9YReDeF28HmAlSWhfVq"/>
+</div>
+<span class="font-semibold text-slate-800 dark:text-white">Logitech MX Master 3S</span>
+</div>
+</td>
+<td class="px-4 py-3.5 text-right font-medium text-slate-900 dark:text-white">50</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 uppercase tracking-wider">
+                                        Done
+                                    </span>
+</td>
+<td class="px-4 py-3.5 text-right">
+<button class="text-slate-400 hover:text-odoo-primary dark:text-slate-500 dark:hover:text-odoo-primary">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-odoo-light/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-3.5">
+<input class="h-4 w-4 rounded border-slate-300 text-odoo-accent focus:ring-odoo-accent dark:border-slate-600 dark:bg-slate-700" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-bold text-odoo-header">
+<a class="hover:underline" href="#">#WH/MO/00143</a>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">Oct 24, 2023</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">output</span>
+                                        Receiving Dock
+                                    </div>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">input</span>
+                                        Zone B - Aisle 2
+                                    </div>
+</td>
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 flex-shrink-0 overflow-hidden rounded bg-slate-100 dark:bg-slate-800 border border-slate-200">
+<img alt="Nike Shoe" class="h-full w-full object-cover" data-alt="Red Nike sneaker product image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJg9Zu6OSB76G9swYHNHd9J-x8fw0YKRAPdDPJMmnSFQN_gLNEbYLGjX0pgjHx74nIdFKQIA4eQmuP-XXHRyNEdZ1f-5Ti3bWSVHpZ-KpV_aoPIrEE_PG6a1Xuh6d5quv4v5pH3Kl8S8i2SUdvYis7GpL3CU5hmALXZQaJK7i7DPVYbVzkaJ319mm5l8B5CSHUfjJn2dY038P2zaXf5NF_HWnap3pmHo5AnI-jl09ARMxsUPJCPs_gCig6Xb_XsHwlUtmbqFt9bLAp"/>
+</div>
+<span class="font-semibold text-slate-800 dark:text-white">Nike Air Max 90</span>
+</div>
+</td>
+<td class="px-4 py-3.5 text-right font-medium text-slate-900 dark:text-white">120</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center rounded bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 uppercase tracking-wider">
+                                        Pending
+                                    </span>
+</td>
+<td class="px-4 py-3.5 text-right">
+<button class="text-slate-400 hover:text-odoo-primary dark:text-slate-500 dark:hover:text-odoo-primary">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-odoo-light/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-3.5">
+<input class="h-4 w-4 rounded border-slate-300 text-odoo-accent focus:ring-odoo-accent dark:border-slate-600 dark:bg-slate-700" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-bold text-odoo-header">
+<a class="hover:underline" href="#">#WH/MO/00140</a>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">Oct 23, 2023</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">output</span>
+                                        Vendor: TechS
+                                    </div>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">input</span>
+                                        Receiving Dock
+                                    </div>
+</td>
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 flex-shrink-0 overflow-hidden rounded bg-slate-100 dark:bg-slate-800 border border-slate-200">
+<img alt="Box" class="h-full w-full object-cover" data-alt="Generic cardboard shipping box" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOvJv2GU6sBcrqcu3z4-0jVph1kDI68mX_ye5gImT6BVedNIHKmfw1iuHIpUcqEEm2_oz11uxSV9xiIXWYHT6CvicKJV2FuYpAU5CA6zxAnOXtg3ntz-xGkz6TY7RK-vE6MdqP0EbUoMXJjTKanIjajPnFYyfmFMdtznyjTtdy5p85NCq2t6yez1Xjg2zrg2cX4cGw1dDbWEk_yQhRpZdU10kuqYXgpB9-2JFoZgJHsA68wApuIq-T-IssA0rWlWyuVD6BxBJT4t6T"/>
+</div>
+<span class="font-semibold text-slate-800 dark:text-white">Shipping Carton L</span>
+</div>
+</td>
+<td class="px-4 py-3.5 text-right font-medium text-slate-900 dark:text-white">500</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 uppercase tracking-wider">
+                                        Done
+                                    </span>
+</td>
+<td class="px-4 py-3.5 text-right">
+<button class="text-slate-400 hover:text-odoo-primary dark:text-slate-500 dark:hover:text-odoo-primary">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-odoo-light/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-3.5">
+<input class="h-4 w-4 rounded border-slate-300 text-odoo-accent focus:ring-odoo-accent dark:border-slate-600 dark:bg-slate-700" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-bold text-odoo-header">
+<a class="hover:underline" href="#">#WH/MO/00139</a>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">Oct 22, 2023</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">output</span>
+                                        Zone C - Rack 1
+                                    </div>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">input</span>
+                                        Defect Cage
+                                    </div>
+</td>
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 flex-shrink-0 overflow-hidden rounded bg-slate-100 dark:bg-slate-800 border border-slate-200">
+<img alt="Headphones" class="h-full w-full object-cover" data-alt="Black over-ear headphones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQBLb01Sn39KiyT_CW_QshRI0ye8s1JY1SHM14hV4Gtibc2Mr3T4jDck5DMLsWC6I-_snW57ncEagl8Wl1hqleWHhm8RxcV2fAVPBZ5UXvuiDYCTdYA5WnWKZ7k-DoyDfklQKhgmtsQ11UuPQUQLcXiGo1VlsH8ziHFKJeCkbXkaWo1KnCTISlMbJ_GkAedidVw_Rv93Gmc1i67E2T9P6qwI4QQv6rtMMZahxBio2oTTcllQbVMH7P6xN3CaYTljCDzeBvOX5OJ6I3"/>
+</div>
+<span class="font-semibold text-slate-800 dark:text-white">Sony WH-1000XM5</span>
+</div>
+</td>
+<td class="px-4 py-3.5 text-right font-medium text-slate-900 dark:text-white">2</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center rounded bg-rose-100 px-2 py-0.5 text-xs font-bold text-rose-700 dark:bg-rose-900/30 dark:text-rose-400 uppercase tracking-wider">
+                                        Cancelled
+                                    </span>
+</td>
+<td class="px-4 py-3.5 text-right">
+<button class="text-slate-400 hover:text-odoo-primary dark:text-slate-500 dark:hover:text-odoo-primary">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="group hover:bg-odoo-light/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-3.5">
+<input class="h-4 w-4 rounded border-slate-300 text-odoo-accent focus:ring-odoo-accent dark:border-slate-600 dark:bg-slate-700" type="checkbox"/>
+</td>
+<td class="px-4 py-3.5 font-bold text-odoo-header">
+<a class="hover:underline" href="#">#WH/MO/00138</a>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300 whitespace-nowrap">Oct 22, 2023</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">output</span>
+                                        Zone B - Aisle 4
+                                    </div>
+</td>
+<td class="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-slate-400">input</span>
+                                        Shipping Dock
+                                    </div>
+</td>
+<td class="px-4 py-3.5">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 flex-shrink-0 overflow-hidden rounded bg-slate-100 dark:bg-slate-800 border border-slate-200">
+<img alt="Laptop" class="h-full w-full object-cover" data-alt="Dell XPS laptop screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcJ8_uAWdffB3KPmRV0nPiiIT4FAI3hrAgE0xVcjTiptEdpRSsFaaKnrqJuh48DEzYr74wZEOovJK82EqjT4bbFajcARdgjaogvSKnGZIJ7TaozBVZBP2N5lrptHjbU9dkltfjHSgCLKR_fh-rS14K0dltL5ECBkpQOacvcnkf_TKQgEXY7VRzWpmIYI5jCEAY97qJSWiuiPYJS8Y0_lI7agOmCShx3aQI9XKewE6wpv_EDRzUC0wx13f_9jcW3saBNh7oUaPoATme"/>
+</div>
+<span class="font-semibold text-slate-800 dark:text-white">Dell XPS 15</span>
+</div>
+</td>
+<td class="px-4 py-3.5 text-right font-medium text-slate-900 dark:text-white">15</td>
+<td class="px-4 py-3.5">
+<span class="inline-flex items-center rounded bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 uppercase tracking-wider">
+                                        Done
+                                    </span>
+</td>
+<td class="px-4 py-3.5 text-right">
+<button class="text-slate-400 hover:text-odoo-primary dark:text-slate-500 dark:hover:text-odoo-primary">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between border-t border-slate-200 bg-white px-4 py-3 dark:border-slate-800 dark:bg-slate-900">
+<div class="flex flex-1 justify-between sm:hidden">
+<a class="relative inline-flex items-center rounded-sm border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300" href="#">Previous</a>
+<a class="relative ml-3 inline-flex items-center rounded-sm border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300" href="#">Next</a>
+</div>
+<div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
+<div>
+<p class="text-sm text-slate-700 dark:text-slate-400">
+                                Showing
+                                <span class="font-medium">1</span>
+                                to
+                                <span class="font-medium">10</span>
+                                of
+                                <span class="font-medium">1,248</span>
+                                results
+                            </p>
+</div>
+<div>
+<nav aria-label="Pagination" class="isolate inline-flex -space-x-px rounded-sm shadow-sm">
+<a class="relative inline-flex items-center rounded-l-sm px-2 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 dark:ring-slate-700 dark:hover:bg-slate-800" href="#">
+<span class="sr-only">Previous</span>
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</a>
+<a aria-current="page" class="relative z-10 inline-flex items-center bg-odoo-primary px-4 py-2 text-sm font-semibold text-white focus:z-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-odoo-primary" href="#">1</a>
+<a class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 dark:text-slate-300 dark:ring-slate-700 dark:hover:bg-slate-800" href="#">2</a>
+<a class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 dark:text-slate-300 dark:ring-slate-700 dark:hover:bg-slate-800" href="#">3</a>
+<span class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-inset ring-slate-300 focus:outline-offset-0 dark:text-slate-500 dark:ring-slate-700">...</span>
+<a class="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-slate-900 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 dark:text-slate-300 dark:ring-slate-700 dark:hover:bg-slate-800" href="#">8</a>
+<a class="relative inline-flex items-center rounded-r-sm px-2 py-2 text-slate-400 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus:z-20 focus:outline-offset-0 dark:ring-slate-700 dark:hover:bg-slate-800" href="#">
+<span class="sr-only">Next</span>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

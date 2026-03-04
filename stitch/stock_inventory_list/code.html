@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StockMaster - Inventory List</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#714B67", 
+                        "primary-dark": "#5e3e55",
+                        "odoo-purple": "#714B67",
+                        "odoo-purple-light": "#8f6d85",
+                        "odoo-bg-light": "#f4f1f3",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased selection:bg-odoo-purple/20 selection:text-odoo-purple">
+<div class="flex h-screen w-full overflow-hidden">
+<aside class="flex w-72 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 overflow-y-auto hidden lg:flex">
+<div class="flex flex-col gap-6 p-6">
+<div class="flex items-center gap-3">
+<div class="h-12 w-12 rounded-full bg-slate-200 bg-cover bg-center" data-alt="StockMaster admin user avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCFw_jwmJq-LVZtu4JuvpN5tmHaohRv7Ooklgft-WDW4zcixt9IhizKzywB3TeX6co1wb2H9tK9VOWj_s_w0eOe9YQE9-TO9nEm_iDSsgYVkGcAWu4I6Vc8hXDmoJtgVFmtKuQQiqy5oXUNJSLuXtKXK5Si1QQ3RTFnjBvE0hD2Gw-eXxCKJJrk1MY4k1Lm20S57luXxZjbrIKPABPQrqzUO_MQdNllklS5EySgNXXiEdodH4-4DW9K_95k3JYC_k1jSMyw5V0J1jB1");'></div>
+<div class="flex flex-col">
+<h1 class="text-base font-bold text-slate-900 dark:text-white">StockMaster</h1>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400">Admin Console</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-odoo-purple dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-odoo-purple transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">grid_view</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg bg-odoo-purple/10 px-3 py-2 text-odoo-purple dark:bg-odoo-purple/20 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+<span class="text-sm font-bold">Inventory</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-odoo-purple dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-odoo-purple transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+<span class="text-sm font-medium">Orders</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-odoo-purple dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-odoo-purple transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="group flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-odoo-purple dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-odoo-purple transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6">
+<button class="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50 hover:text-red-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-red-400 transition-colors">
+<span class="material-symbols-outlined text-lg">logout</span>
+                Logout
+            </button>
+</div>
+</aside>
+<main class="flex flex-1 flex-col overflow-y-auto bg-background-light dark:bg-background-dark">
+<header class="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-6 dark:border-slate-800 dark:bg-slate-900 lg:px-8">
+<button class="mr-4 text-slate-500 lg:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="hidden items-center gap-2 text-sm text-slate-500 md:flex">
+<a class="hover:text-odoo-purple" href="#">Dashboard</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<a class="hover:text-odoo-purple" href="#">Inventory</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="font-semibold text-slate-900 dark:text-white">Stock List</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative rounded-full p-2 text-slate-500 hover:bg-slate-100 hover:text-odoo-purple dark:text-slate-400 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex items-center gap-2">
+<div class="h-8 w-8 rounded-full bg-odoo-purple/20 text-odoo-purple flex items-center justify-center font-bold text-xs">
+                        AD
+                    </div>
+</div>
+</div>
+</header>
+<div class="flex-1 p-6 lg:p-10">
+<div class="mx-auto flex max-w-7xl flex-col gap-8">
+<div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+<div class="flex flex-col gap-1">
+<h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Stock Inventory</h1>
+<p class="text-sm text-slate-500 dark:text-slate-400">Manage your product stock levels, tracking, and unit costs.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50 hover:text-odoo-purple dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">download</span>
+                            Export
+                        </button>
+<button class="flex items-center gap-2 rounded-lg bg-odoo-purple px-4 py-2 text-sm font-bold text-white shadow-md shadow-odoo-purple/20 hover:bg-odoo-purple-light transition-colors">
+<span class="material-symbols-outlined text-lg">add</span>
+                            Add Product
+                        </button>
+</div>
+</div>
+<div class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:flex-row md:items-center">
+<div class="relative flex flex-1 items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="h-10 w-full rounded-lg border-slate-200 bg-slate-50 pl-10 pr-4 text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:border-odoo-purple focus:ring-odoo-purple dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500" placeholder="Search by product name, SKU, or category..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<select class="h-10 rounded-lg border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 focus:border-odoo-purple focus:ring-odoo-purple dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+<option>All Categories</option>
+<option>Electronics</option>
+<option>Accessories</option>
+<option>Furniture</option>
+</select>
+<select class="h-10 rounded-lg border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 focus:border-odoo-purple focus:ring-odoo-purple dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+<option>Status: All</option>
+<option>In Stock</option>
+<option>Low Stock</option>
+<option>Out of Stock</option>
+</select>
+</div>
+</div>
+<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<div class="overflow-x-auto">
+<table class="w-full min-w-[800px] border-collapse text-left">
+<thead class="bg-odoo-purple text-white dark:bg-slate-800/50">
+<tr>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-white/90 dark:text-slate-400 w-1/3">Product</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-white/90 dark:text-slate-400">Cost Per Unit</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-white/90 dark:text-slate-400">On Hand</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-white/90 dark:text-slate-400">Free To Use</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-white/90 dark:text-slate-400">Status</th>
+<th class="px-6 py-4 text-right text-xs font-bold uppercase tracking-wider text-white/90 dark:text-slate-400">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 border-t border-slate-100 dark:divide-slate-800 dark:border-slate-800">
+<tr class="group odd:bg-white even:bg-odoo-bg-light hover:bg-purple-50 dark:odd:bg-slate-900 dark:even:bg-slate-900/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex-shrink-0 rounded-lg bg-slate-100 bg-cover bg-center" data-alt="Wireless Mouse Thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAff7YQkKsu8sHgTCUIre7Yur9YuTO95Mj_zZnqTh7KmgTmlk4bAg8Px_ry19-x9LCzRsMBA08dhcrHBff_hXhEDKg6EPzphskJ2Si2WhMV5mCCH_ItPnE8kkT6pOiTg8iftibibxzRiML0v6Q6-ry7iPU1rTgnbWGU37lG92rEGDrb9BsXOvUYcaPQIXArpZdcluKJ93LEMCE6KDqJpuE_EqXebSpkHHs3nBq5rZ4apdLtFakvhsUH_FI4MUIXB7oavz6PTN2pCCGr');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-odoo-purple transition-colors">Wireless Mouse M30</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">SKU: WM-302</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">$12.50</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="150"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="145"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-700 border border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800">
+                                        In Stock
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="rounded-full p-2 text-odoo-purple/70 hover:bg-odoo-purple/10 hover:text-odoo-purple dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<tr class="group odd:bg-white even:bg-odoo-bg-light hover:bg-purple-50 dark:odd:bg-slate-900 dark:even:bg-slate-900/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex-shrink-0 rounded-lg bg-slate-100 bg-cover bg-center" data-alt="Mechanical Keyboard Thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAv2PaBcQMCgjEYFEe-RH5dYRZAEDhx1lYG8jnJvK6gFt2D2CbUejTiYMAgIpD3pErNa-HE0kZ-KAVyjdDx_XpGThRslwR8sB3QiLMrEfiTuxkc8db3V0qg8QHR9tS8v6mpUq2JiKvNIIZfi-BizQN3alc1aglfSbWR0pgg3M_Bejqyr718K6JWcJtjVy8Tael_0zQlXD4D2V0fgz7W8uRTJ9vX3AY2gAmRz8CJtQs25VzxMHD6Mj2qGDWZIL134NF9-Ci3jtLS8GZn');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-odoo-purple transition-colors">Mechanical Keyboard K95</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">SKU: MK-950</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">$45.00</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="32"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="30"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-fuchsia-100 px-2.5 py-0.5 text-xs font-bold text-fuchsia-700 border border-fuchsia-200 dark:bg-fuchsia-900/30 dark:text-fuchsia-300 dark:border-fuchsia-800">
+                                        Low Stock
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="rounded-full p-2 text-odoo-purple/70 hover:bg-odoo-purple/10 hover:text-odoo-purple dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<tr class="group odd:bg-white even:bg-odoo-bg-light hover:bg-purple-50 dark:odd:bg-slate-900 dark:even:bg-slate-900/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex-shrink-0 rounded-lg bg-slate-100 bg-cover bg-center" data-alt="USB-C Hub Thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDJ7d9VPllUF_zKZc9s23lX9QVZfa_p30ThLHclpPrQ0y95brh8Lkyk1b9eBPld1HQCY9rBX7V70sgaBI6pfJ75H4J9DcldxMlV_RDgeQxRo1TLVIR5SOMaKPHB8qWPOdEEKp8b2zEJinSRSI4AblaAFzOX72QSbLphga0JOCeDsS53GnvTQ32CbVbKC1nWKyKMFm-1e88zJS7w92axIAhWaw9BK-hK77RW1el79dma9VzhG5Ip6Z4CpiWQepKhadBHtzy19As1ejb7');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-odoo-purple transition-colors">USB-C Hub 7-in-1</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">SKU: UH-710</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">$18.25</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="85"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="85"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-purple-100 px-2.5 py-0.5 text-xs font-bold text-purple-700 border border-purple-200 dark:bg-purple-900/30 dark:text-purple-300 dark:border-purple-800">
+                                        In Stock
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="rounded-full p-2 text-odoo-purple/70 hover:bg-odoo-purple/10 hover:text-odoo-purple dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<tr class="group odd:bg-white even:bg-odoo-bg-light hover:bg-purple-50 dark:odd:bg-slate-900 dark:even:bg-slate-900/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex-shrink-0 rounded-lg bg-slate-100 bg-cover bg-center" data-alt="Monitor Stand Thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBNb3fs7EfjJqHY7KKCI8AenlYqT6h2AIC7N572bhkEWYM-p36sKaxcZ3UDyELarRdCqxu5S52q8ZswOK4fiQVXEHxDKPb3bYAYt4rXT7RAH_nZ61JHgav0eGJ-QYcUoNImt5Uy-5AVQ_La9gh6eEWz5c-wPyLZqnUfUhvNPm6Z-X-lTM9UfIy5gYbvHxkm4MBV43x--ulSBIv-BVAFMAoZIjY5tBKlEgAZ7j5pUgmpqLtNLg4wN9rZ5bY39d2WM2Q4jTdk2QYN8qsS');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-odoo-purple transition-colors">Monitor Stand Adjustable</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">SKU: MS-200</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">$22.00</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="0"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="0"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-pink-100 px-2.5 py-0.5 text-xs font-bold text-pink-700 border border-pink-200 dark:bg-pink-900/30 dark:text-pink-300 dark:border-pink-800">
+                                        Out of Stock
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="rounded-full p-2 text-odoo-purple/70 hover:bg-odoo-purple/10 hover:text-odoo-purple dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+<tr class="group odd:bg-white even:bg-odoo-bg-light hover:bg-purple-50 dark:odd:bg-slate-900 dark:even:bg-slate-900/50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 flex-shrink-0 rounded-lg bg-slate-100 bg-cover bg-center" data-alt="Webcam Thumbnail" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDA8WD7-eceP5U5Oe2hfEqefy9mKJyzOLT7Icu1msRpPAwXU2kR75M6uYnX6A6LyglSwAzbIUtH3togNsFk-QHiRM-41KXC8WhWNbhx0m4rhfSxg2N5N4kFFhBbGz5yGMwEOs_IAiVTGpUjJS7aKj3P2Nx_wUtw9Tv1B0K-dUTKP6jkpc0tjl7U-i_m8RlIlbNNIce4jk6wmkmlZEps9jcTjMz9xNjeZp-lWp898zdUM3GyvvdE-TnnQBs4nIbAA_N6stQKY9KSVQxb');"></div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white group-hover:text-odoo-purple transition-colors">Webcam 1080p HD</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">SKU: WC-108</span>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">$29.99</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="12"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center">
+<input class="w-20 rounded-md border-transparent bg-transparent px-2 py-1 text-sm font-semibold text-slate-900 focus:border-odoo-purple focus:bg-white focus:ring-1 focus:ring-odoo-purple dark:text-white dark:focus:bg-slate-700 transition-all hover:bg-white border hover:border-slate-200" min="0" type="number" value="10"/>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center rounded-full bg-fuchsia-100 px-2.5 py-0.5 text-xs font-bold text-fuchsia-700 border border-fuchsia-200 dark:bg-fuchsia-900/30 dark:text-fuchsia-300 dark:border-fuchsia-800">
+                                        Low Stock
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="rounded-full p-2 text-odoo-purple/70 hover:bg-odoo-purple/10 hover:text-odoo-purple dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-lg">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex items-center justify-between border-t border-slate-200 px-6 py-4 dark:border-slate-800">
+<span class="text-sm text-slate-500 dark:text-slate-400">Showing <span class="font-bold text-slate-900 dark:text-white">1-5</span> of <span class="font-bold text-slate-900 dark:text-white">50</span> products</span>
+<div class="flex gap-2">
+<button class="rounded-lg border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700" disabled="">
+                                Previous
+                            </button>
+<button class="rounded-lg border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                                Next
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

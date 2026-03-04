@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Delivery Form Detail - StockMaster</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#714B67", 
+                        "primary-hover": "#5d3d54",
+                        "secondary": "#017E84",
+                        "background-light": "#f9f9f9",
+                        "background-dark": "#101922",
+                        "odoo-gray": "#666666",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'odoo': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }.status-arrow {
+            position: relative;
+            margin-right: 4px;
+            padding-left: 20px;
+            padding-right: 10px;
+            clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%, 10% 50%);
+        }
+        .status-arrow:first-child {
+            padding-left: 15px;
+            clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+        }
+        .status-arrow-active {
+            background-color: #714B67;
+            color: white;
+        }
+        .status-arrow-inactive {
+            background-color: #e9ecef;
+            color: #495057;
+        }
+        .status-arrow-inactive:hover {
+            background-color: #dee2e6;
+        }.o_statusbar_status {
+            display: flex;
+            flex-flow: row-reverse wrap;
+            align-items: center;
+        }
+        .o_arrow_button {
+            position: relative;
+            padding-left: 18px;
+            padding-right: 10px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #666;
+            background: white;
+            border: 1px solid #ced4da;
+            margin-left: -1px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }.o_arrow_button:before, .o_arrow_button:after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            right: -11px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            z-index: 1;
+        }
+        .o_arrow_button:before {
+            border-color: transparent transparent transparent #ced4da;
+            border-width: 16px 0 16px 10px;
+            right: -11px;}
+        .o_arrow_button:after {
+            border-color: transparent transparent transparent #fff;
+            border-width: 15px 0 15px 10px;
+            right: -10px;
+            top: 1px;
+        }.o_arrow_button.btn-primary.disabled {
+            color: #714B67;
+            background-color: #fff;
+            opacity: 1;
+            cursor: default;
+            border-color: #ced4da;
+            z-index: 2;
+        }
+        .o_arrow_button.btn-primary.disabled:after {
+            border-left-color: #fff; 
+        }.o_arrow_button:hover:not(.disabled) {
+            background-color: #f8f9fa;
+        }
+        .o_arrow_button:hover:not(.disabled):after {
+            border-left-color: #f8f9fa;
+        }.o_arrow_button:first-child {
+             border-radius: 0 4px 4px 0;
+             padding-right: 15px;
+        }
+        .o_arrow_button:first-child:before, .o_arrow_button:first-child:after {
+            display: none;
+        }.o_arrow_button:last-child {
+            border-radius: 4px 0 0 4px;
+            padding-left: 15px;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<div class="hidden lg:flex flex-col w-64 bg-white dark:bg-[#1a2632] border-r border-slate-200 dark:border-slate-700 h-full flex-shrink-0">
+<div class="flex flex-col h-full justify-between p-4">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3 px-2">
+<div class="bg-primary flex items-center justify-center rounded-lg size-10 text-white shadow-md">
+<span class="material-symbols-outlined text-2xl">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">StockMaster</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">Odoo Edition</p>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary/10 text-primary dark:text-white dark:bg-primary/40" href="#">
+<span class="material-symbols-outlined text-[20px] fill-1">local_shipping</span>
+<span class="text-sm font-bold">Deliveries</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">inventory</span>
+<span class="text-sm font-medium">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">factory</span>
+<span class="text-sm font-medium">Manufacturing</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">receipt_long</span>
+<span class="text-sm font-medium">Receipts</span>
+</a>
+</div>
+</div>
+<div class="flex items-center gap-3 px-3 py-3 border-t border-slate-200 dark:border-slate-700 mt-auto">
+<div class="size-9 rounded-full bg-slate-200 dark:bg-slate-600 overflow-hidden ring-2 ring-white dark:ring-slate-800 shadow-sm">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="Portrait of a smiling man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMZMyguMVHy3R_sLxwh-xWT4S14a1-bcWIui4zmSZ5cPINaoFFl_fMFd1V72I1MU5np8eFX3ax02KB3rXf3IsyW_rPqGNEwUH22Vt1DZpAH2iP9PRFNJEVUQ3FoQCvt4j2jygWYB0tXGJ02tG3WktP1FVtU8DelBjOKW8efXouE5TfgERhu7ZagkAIOszkX22qehj67hnCnn7xh6I7NExCGFe4f_1Y757oXEkbL2MJf8cGrjqQeP52mfaHV0lFODb4pIFPFiVJt0z_"/>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Alex Morgan</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Warehouse Mgr.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col h-full overflow-hidden relative bg-white">
+<header class="h-14 flex items-center justify-between px-4 bg-white dark:bg-[#1a2632] border-b border-slate-200 dark:border-slate-700 flex-shrink-0 z-10 shadow-sm">
+<div class="flex items-center gap-2">
+<button class="lg:hidden text-slate-500 hover:text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<nav class="flex text-sm text-slate-500 dark:text-slate-400 items-center">
+<a class="hover:text-primary transition-colors" href="#">Inventory</a>
+<span class="material-symbols-outlined text-[16px] text-slate-400 mx-1">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Deliveries</a>
+<span class="material-symbols-outlined text-[16px] text-slate-400 mx-1">chevron_right</span>
+<span class="text-slate-800 dark:text-white font-bold">WH/OUT/00021</span>
+</nav>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative">
+<input class="hidden sm:block pl-8 pr-4 py-1.5 text-sm bg-slate-100 border-none rounded-md focus:ring-1 focus:ring-primary w-48 transition-all" placeholder="Search..." type="text"/>
+<span class="material-symbols-outlined text-slate-400 absolute left-2 top-1.5 text-[18px] hidden sm:block">search</span>
+</div>
+<div class="h-4 w-[1px] bg-slate-300 mx-2 hidden sm:block"></div>
+<button class="flex items-center justify-center size-8 rounded text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+<button class="flex items-center justify-center size-8 rounded text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto bg-white dark:bg-background-dark">
+<div class="sticky top-0 z-20 bg-white dark:bg-[#1a2632] border-b border-slate-200 dark:border-slate-700 px-4 py-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-[0_1px_2px_rgba(0,0,0,0.05)]">
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-primary hover:bg-primary-hover text-white text-sm font-medium rounded shadow-sm transition-colors uppercase tracking-wide">
+                            Validate
+                        </button>
+<button class="px-3 py-1.5 bg-primary hover:bg-primary-hover text-white text-sm font-medium rounded shadow-sm transition-colors uppercase tracking-wide">
+                            Print Labels
+                        </button>
+<button class="px-3 py-1.5 bg-transparent border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium rounded transition-colors uppercase tracking-wide">
+                            Cancel
+                        </button>
+</div>
+<div class="o_statusbar_status">
+<button class="o_arrow_button" disabled="">Done</button>
+<button class="o_arrow_button" disabled="">Ready</button>
+<button aria-current="step" class="o_arrow_button btn-primary disabled">Waiting</button>
+<button class="o_arrow_button">Draft</button>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto p-4 sm:p-6 flex flex-col gap-6">
+<div class="bg-white dark:bg-[#1a2632] relative">
+<div class="flex justify-end mb-4 gap-2">
+<button class="flex flex-col items-center justify-center min-w-[100px] h-[50px] border border-slate-200 hover:bg-slate-50 rounded bg-white relative overflow-hidden group">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[18px]">local_shipping</span>
+<span class="font-bold text-slate-800">1</span>
+</div>
+<span class="text-[10px] text-slate-500 uppercase tracking-wide">Transfers</span>
+</button>
+<button class="flex flex-col items-center justify-center min-w-[100px] h-[50px] border border-slate-200 hover:bg-slate-50 rounded bg-white relative overflow-hidden group">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[18px]">receipt</span>
+<span class="font-bold text-slate-800">0</span>
+</div>
+<span class="text-[10px] text-slate-500 uppercase tracking-wide">Valuation</span>
+</button>
+</div>
+<div class="mb-8">
+<h2 class="text-2xl font-bold text-primary dark:text-white mb-6">WH/OUT/00021</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-4">
+<div class="space-y-3">
+<div class="grid grid-cols-1 sm:grid-cols-[130px_1fr] items-center gap-2 border-b border-transparent hover:border-slate-100 p-1 rounded hover:bg-slate-50/50">
+<label class="text-sm font-bold text-slate-900 dark:text-slate-100">Delivery Address</label>
+<div class="relative flex items-center gap-2">
+<a class="text-sm font-medium text-primary hover:text-primary-hover font-bold" href="#">Azure Interior</a>
+<span class="text-slate-400 text-xs">, 4557 De Silva St, Fremont, CA</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-[130px_1fr] items-center gap-2 p-1">
+<label class="text-sm font-bold text-slate-900 dark:text-slate-100">Operation Type</label>
+<div class="text-sm text-slate-700 dark:text-slate-300">San Francisco: Delivery Orders</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="grid grid-cols-1 sm:grid-cols-[130px_1fr] items-center gap-2 p-1">
+<label class="text-sm font-bold text-slate-900 dark:text-slate-100">Scheduled Date</label>
+<div class="text-sm font-medium text-red-600">
+                                            10/24/2023 14:30:00
+                                        </div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-[130px_1fr] items-center gap-2 p-1">
+<label class="text-sm font-bold text-slate-900 dark:text-slate-100">Source Document</label>
+<div class="text-sm text-slate-700 dark:text-slate-300">S00045</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 border-b border-slate-200 dark:border-slate-700">
+<ul class="flex flex-wrap -mb-px text-sm font-medium" role="tablist">
+<li class="mr-6" role="presentation">
+<button class="inline-block pb-3 border-b-2 border-primary text-primary rounded-t-lg font-bold dark:text-primary dark:border-primary uppercase text-xs tracking-wider" role="tab" type="button">Operations</button>
+</li>
+<li class="mr-6" role="presentation">
+<button class="inline-block pb-3 border-b-2 border-transparent hover:text-slate-600 hover:border-slate-300 dark:hover:text-slate-300 text-slate-500 dark:text-slate-400 uppercase text-xs tracking-wider font-bold" role="tab" type="button">Additional Info</button>
+</li>
+<li class="mr-6" role="presentation">
+<button class="inline-block pb-3 border-b-2 border-transparent hover:text-slate-600 hover:border-slate-300 dark:hover:text-slate-300 text-slate-500 dark:text-slate-400 uppercase text-xs tracking-wider font-bold" role="tab" type="button">Note</button>
+</li>
+</ul>
+</div>
+<div class="py-4">
+<div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-sm">
+<table class="w-full text-sm text-left text-slate-600 dark:text-slate-400">
+<thead class="text-xs text-slate-900 font-bold bg-slate-50 dark:bg-slate-800 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
+<tr>
+<th class="px-4 py-2 w-1/2 font-bold" scope="col">Product</th>
+<th class="px-4 py-2 text-right font-bold" scope="col">Demand</th>
+<th class="px-4 py-2 text-right font-bold" scope="col">Reserved</th>
+<th class="px-4 py-2 text-right font-bold" scope="col">Done</th>
+<th class="px-2 py-2 text-center w-8" scope="col"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+<tr class="bg-white dark:bg-[#1a2632] hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
+<td class="px-4 py-2 font-medium text-slate-900 dark:text-white">
+                                                [FURN_7888] Office Chair Black
+                                            </td>
+<td class="px-4 py-2 text-right">10.00</td>
+<td class="px-4 py-2 text-right text-green-600 font-bold">10.00</td>
+<td class="px-4 py-2 text-right">
+<input class="w-20 text-right bg-white dark:bg-slate-700 border-b border-slate-300 focus:border-primary focus:ring-0 rounded-none px-1 py-0.5 text-sm" type="text" value="0.00"/>
+</td>
+<td class="px-2 py-2 text-center">
+<button class="text-slate-400 hover:text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-[#1a2632] hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
+<td class="px-4 py-2 font-medium text-slate-900 dark:text-white">
+                                                [FURN_7800] Corner Desk Right
+                                            </td>
+<td class="px-4 py-2 text-right">2.00</td>
+<td class="px-4 py-2 text-right text-green-600 font-bold">2.00</td>
+<td class="px-4 py-2 text-right">
+<input class="w-20 text-right bg-white dark:bg-slate-700 border-b border-slate-300 focus:border-primary focus:ring-0 rounded-none px-1 py-0.5 text-sm" type="text" value="0.00"/>
+</td>
+<td class="px-2 py-2 text-center">
+<button class="text-slate-400 hover:text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-[#1a2632] hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors group">
+<td class="px-4 py-2 font-medium text-slate-900 dark:text-white">
+                                                [CONS_0012] Screw 5mm (Bag of 100)
+                                            </td>
+<td class="px-4 py-2 text-right">5.00</td>
+<td class="px-4 py-2 text-right text-orange-500 font-bold" title="Partially Available">3.00</td>
+<td class="px-4 py-2 text-right">
+<input class="w-20 text-right bg-white dark:bg-slate-700 border-b border-slate-300 focus:border-primary focus:ring-0 rounded-none px-1 py-0.5 text-sm" type="text" value="0.00"/>
+</td>
+<td class="px-2 py-2 text-center">
+<button class="text-slate-400 hover:text-slate-600 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<td class="px-4 py-2" colspan="5">
+<button class="text-primary hover:text-primary-hover text-sm font-medium flex items-center gap-1 transition-colors">
+                                                    Add a line
+                                                </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="h-6"></div>
+</main>
+</div>
+</div>
+
+</body></html>

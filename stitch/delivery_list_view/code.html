@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Delivery List View - StockMaster</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#714B67","primary-dark": "#5a3a52",
+                        "primary-light": "#f1eef0",
+                        "secondary": "#017e84","background-light": "#f9f9f9",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="relative flex h-screen w-full flex-row overflow-hidden">
+<aside class="flex h-full w-72 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 flex-shrink-0 hidden lg:flex">
+<div class="flex flex-col gap-4 p-6">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 flex items-center justify-center rounded-xl h-10 w-10 text-primary">
+<span class="material-symbols-outlined text-2xl">inventory_2</span>
+</div>
+<h1 class="text-slate-900 dark:text-slate-50 text-xl font-bold leading-normal tracking-tight">StockMaster</h1>
+</div>
+</div>
+<nav class="flex flex-1 flex-col gap-2 overflow-y-auto px-4 py-2">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">dashboard</span>
+<p class="text-sm font-semibold">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">inventory</span>
+<p class="text-sm font-semibold">Inventory</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+<p class="text-sm font-semibold">Receipts</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg bg-primary/10 px-3 py-2.5 text-primary dark:bg-primary/20 dark:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] fill-1">local_shipping</span>
+<p class="text-sm font-bold">Deliveries</p>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<p class="text-sm font-semibold">Settings</p>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden relative">
+<img alt="Profile Picture" class="w-full h-full object-cover" data-alt="User profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_I04MG-M8_KFelqtoxiEE5VJVTirV5mn-brPOrT2i5BhZFTdNJm3eiyFXgTWHo2jDy5v5cIYQ2HHEFHBdWYc2KaQIIXBP1-cXf8_ViDSjfZRY0O9O40P0w6ozCHC3sfRPTfGVzpKr8Qd1yS486UPPcKfyqpyGMYA1g_SlkN6B2twF4IWKleaKM9kJ8rZew6uvrYjXx_aq5yonTd2476tkwwBn3MZdAXP_2JBS5dej1i2tHzGMQP6TAMD4hYio8LElFJdfb11gIyI7"/>
+</div>
+<div class="flex flex-col">
+<p class="text-sm font-bold text-slate-900 dark:text-slate-100">Tom Cook</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Warehouse Mgr</p>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<header class="flex lg:hidden items-center justify-between p-4 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+<div class="flex items-center gap-3">
+<div class="bg-primary/10 flex items-center justify-center rounded-lg h-8 w-8 text-primary">
+<span class="material-symbols-outlined text-xl">inventory_2</span>
+</div>
+<h1 class="font-bold text-lg text-primary">StockMaster</h1>
+</div>
+<button class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<div class="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12">
+<div class="mx-auto max-w-7xl flex flex-col gap-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<nav aria-label="Breadcrumb" class="flex mb-2 text-sm text-primary/70 font-medium">
+<ol class="inline-flex items-center space-x-1 md:space-x-3">
+<li class="inline-flex items-center">
+<a class="hover:text-primary" href="#">Inventory</a>
+</li>
+<li><span class="mx-1 text-slate-400">/</span></li>
+<li class="inline-flex items-center">
+<a class="hover:text-primary" href="#">Operations</a>
+</li>
+<li><span class="mx-1 text-slate-400">/</span></li>
+<li aria-current="page">
+<span class="text-primary">Deliveries</span>
+</li>
+</ol>
+</nav>
+<h2 class="text-3xl font-extrabold text-primary dark:text-slate-50 tracking-tight">Deliveries</h2>
+<p class="text-slate-500 dark:text-slate-400 text-base">Manage outgoing stock and delivery orders.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 h-10 px-4 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+                            Export
+                        </button>
+<button class="bg-primary hover:bg-primary-dark text-white shadow-lg shadow-purple-900/10 h-10 px-4 rounded-lg text-sm font-bold flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                            New Delivery
+                        </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex flex-col md:flex-row gap-4">
+<div class="relative flex-1 max-w-md">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-primary/60 material-symbols-outlined">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-primary-light/50 dark:bg-slate-800 border-0 rounded-lg text-sm text-slate-900 dark:text-slate-100 placeholder-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all" placeholder="Search deliveries..." type="text"/>
+</div>
+<div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 items-center px-2">
+<div class="hidden md:block text-xs font-bold text-slate-400 uppercase tracking-wider mr-1">Filters:</div>
+<div class="relative min-w-[140px]">
+<select class="w-full appearance-none bg-primary-light/50 dark:bg-slate-800 border-0 text-primary-dark dark:text-slate-300 py-2 pl-4 pr-10 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer">
+<option>Status: All</option>
+<option>Draft</option>
+<option>Waiting</option>
+<option>Ready</option>
+<option>Done</option>
+</select>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-primary/60 pointer-events-none material-symbols-outlined text-[20px]">expand_more</span>
+</div>
+<div class="relative min-w-[160px]">
+<select class="w-full appearance-none bg-primary-light/50 dark:bg-slate-800 border-0 text-primary-dark dark:text-slate-300 py-2 pl-4 pr-10 rounded-lg text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/30 cursor-pointer">
+<option>Date: Last 30 Days</option>
+<option>Last 7 Days</option>
+<option>This Month</option>
+<option>Custom Range</option>
+</select>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-primary/60 pointer-events-none material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-primary-light/30 dark:bg-slate-800/50 border-b border-primary/10 dark:border-slate-800">
+<th class="py-4 px-6 text-xs font-bold text-primary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap w-[20%]">
+                                    Reference
+                                </th>
+<th class="py-4 px-6 text-xs font-bold text-primary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap w-[25%]">
+                                    Customer
+                                </th>
+<th class="py-4 px-6 text-xs font-bold text-primary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap w-[20%]">
+                                    Scheduled Date
+                                </th>
+<th class="py-4 px-6 text-xs font-bold text-primary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap w-[15%]">
+                                    Source Doc
+                                </th>
+<th class="py-4 px-6 text-xs font-bold text-primary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap w-[10%]">
+                                    Status
+                                </th>
+<th class="py-4 px-6 text-xs font-bold text-primary dark:text-slate-400 uppercase tracking-wider whitespace-nowrap w-[10%] text-right">
+                                    Action
+                                </th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-primary-light/20 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="py-4 px-6">
+<a class="font-bold text-primary hover:text-primary-dark hover:underline text-sm" href="#">WH/OUT/00052</a>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 flex items-center justify-center text-xs font-bold">
+                                            AI
+                                        </div>
+<span class="text-sm font-medium text-slate-900 dark:text-slate-100">Azure Interior</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    Oct 26, 2023
+                                </td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    SO0052
+                                </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary/10 text-secondary dark:bg-secondary/30 dark:text-teal-300 border border-secondary/20 dark:border-secondary/40">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                        Ready
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary transition-colors p-1 rounded-md hover:bg-primary-light/50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-light/20 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="py-4 px-6">
+<a class="font-bold text-primary hover:text-primary-dark hover:underline text-sm" href="#">WH/OUT/00051</a>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center text-xs font-bold">
+                                            DA
+                                        </div>
+<span class="text-sm font-medium text-slate-900 dark:text-slate-100">Deco Addict</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    Oct 25, 2023
+                                </td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    SO0051
+                                </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary dark:bg-primary/30 dark:text-purple-300 border border-primary/20 dark:border-primary/40">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        Done
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary transition-colors p-1 rounded-md hover:bg-primary-light/50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-light/20 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="py-4 px-6">
+<a class="font-bold text-primary hover:text-primary-dark hover:underline text-sm" href="#">WH/OUT/00050</a>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xs font-bold">
+                                            GF
+                                        </div>
+<span class="text-sm font-medium text-slate-900 dark:text-slate-100">Gemini Furniture</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    Oct 24, 2023
+                                </td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    SO0050
+                                </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        Waiting
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary transition-colors p-1 rounded-md hover:bg-primary-light/50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-light/20 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="py-4 px-6">
+<a class="font-bold text-primary hover:text-primary-dark hover:underline text-sm" href="#">WH/OUT/00049</a>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center text-xs font-bold">
+                                            LI
+                                        </div>
+<span class="text-sm font-medium text-slate-900 dark:text-slate-100">Lumber Inc</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    Oct 23, 2023
+                                </td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    SO0049
+                                </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary dark:bg-primary/30 dark:text-purple-300 border border-primary/20 dark:border-primary/40">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        Done
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary transition-colors p-1 rounded-md hover:bg-primary-light/50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-primary-light/20 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="py-4 px-6">
+<a class="font-bold text-primary hover:text-primary-dark hover:underline text-sm" href="#">WH/OUT/00048</a>
+</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center text-xs font-bold">
+                                            RM
+                                        </div>
+<span class="text-sm font-medium text-slate-900 dark:text-slate-100">Ready Mat</span>
+</div>
+</td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    Oct 22, 2023
+                                </td>
+<td class="py-4 px-6 text-sm text-slate-600 dark:text-slate-400">
+                                    SO0048
+                                </td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600">
+<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                        Draft
+                                    </span>
+</td>
+<td class="py-4 px-6 text-right">
+<button class="text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary transition-colors p-1 rounded-md hover:bg-primary-light/50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between p-4 border-t border-slate-200 dark:border-slate-800 gap-4">
+<span class="text-sm text-slate-500 dark:text-slate-400 text-center sm:text-left">
+                            Showing <span class="font-bold text-slate-900 dark:text-slate-100">1</span> to <span class="font-bold text-slate-900 dark:text-slate-100">5</span> of <span class="font-bold text-slate-900 dark:text-slate-100">42</span> results
+                        </span>
+<div class="flex items-center gap-2">
+<button class="flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="flex items-center justify-center h-9 w-9 rounded-lg bg-primary text-white font-bold text-sm shadow-sm">1</button>
+<button class="flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-sm">2</button>
+<button class="flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-sm">3</button>
+<span class="text-slate-400 px-1">...</span>
+<button class="flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors text-sm">9</button>
+<button class="flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>
